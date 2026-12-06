@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
+<title>铁与金之王</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap">
+<style>
+/* Layout: one narrow column. A red/silver/red band (the Babenberg arms Ottokar inherited with Austria) over the masthead, four meters, a date rail, then the scene card. The boldness lives in the big year numeral. */
+:root{
+  --bg:#eceff3; --surface:#fafbfc; --fg:#1a2029; --muted:#586272; --line:#cdd4dc; --soft:#e2e7ed;
+  --accent:#a3202d; --accent-text:#a3202d; --accent-ink:#ffffff; --silver:#c3cbd5;
+  --c-treasury:#86660a; --c-nobles:#2c5a8a; --c-church:#6a4a92; --c-army:#a3202d;
+  --good:#276d44; --bad:#b3261e;
+  --font-display:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif;
+  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --font-num:"Cinzel","Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151b; --surface:#1a2029; --fg:#e7eaee; --muted:#98a3b1; --line:#2b333e; --soft:#232b35;
+    --accent:#cf3a47; --accent-text:#ee7078; --accent-ink:#ffffff; --silver:#6c7683;
+    --c-treasury:#dcb44e; --c-nobles:#78aee0; --c-church:#b99be0; --c-army:#ee7078;
+    --good:#6cc28f; --bad:#f08a82; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151b; --surface:#1a2029; --fg:#e7eaee; --muted:#98a3b1; --line:#2b333e; --soft:#232b35;
+  --accent:#cf3a47; --accent-text:#ee7078; --accent-ink:#ffffff; --silver:#6c7683;
+  --c-treasury:#dcb44e; --c-nobles:#78aee0; --c-church:#b99be0; --c-army:#ee7078;
+  --good:#6cc28f; --bad:#f08a82; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.75 var(--font-body);-webkit-text-size-adjust:100%}
+.wrap{max-width:44rem;margin:0 auto;padding-block:0 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+
+.band{display:flex;flex-direction:column;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.band i{display:block;background:var(--accent);height:6px}
+.band i:nth-child(2){background:var(--silver);height:4px}
+.mast{padding-top:1.25rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem;justify-content:space-between}
+.mast h1{margin:0;font:900 1.9rem/1.2 var(--font-display);letter-spacing:.04em}
+.mast p{margin:0;color:var(--muted);font-size:.9rem}
+
+.meters{margin:1.25rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.25rem}
+@media (min-width:36rem){.meters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.meter .row{display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem}
+.meter .name{font-weight:700}
+.meter .val{font-variant-numeric:tabular-nums;color:var(--muted)}
+.meter .warn{color:var(--bad);font-weight:700;font-size:.78rem;margin-left:.4rem}
+.track{height:6px;background:var(--soft);border-radius:3px;margin-top:.3rem;overflow:hidden}
+.fill{height:100%;background:var(--mc);border-radius:3px;transition:width .5s ease}
+.m-treasury{--mc:var(--c-treasury)} .m-nobles{--mc:var(--c-nobles)} .m-church{--mc:var(--c-church)} .m-army{--mc:var(--c-army)}
+
+.tl{margin:1.4rem 0 .4rem;padding:0 .4rem 1.4rem}
+.rail{position:relative;height:2px;background:var(--line)}
+.prog{position:absolute;left:0;top:0;height:2px;background:var(--accent);transition:width .5s ease}
+.tick{position:absolute;top:-4px;width:1px;height:10px;background:var(--line)}
+.tick b{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:500 .72rem var(--font-num);color:var(--muted);letter-spacing:.06em}
+.mark{position:absolute;top:-5px;width:12px;height:12px;background:var(--accent);transform:translateX(-50%) rotate(45deg);transition:left .5s ease}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.4rem 1.25rem 1.5rem;margin-top:.6rem}
+@media (min-width:36rem){.card{padding:1.8rem 2rem 2rem}}
+.when{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1rem}
+.yr{font:700 3.6rem/1 var(--font-num);color:var(--accent-text);letter-spacing:.02em;font-variant-numeric:lining-nums}
+.mo{font-size:.9rem;color:var(--muted);letter-spacing:.08em}
+.card h2{margin:.6rem 0 .8rem;font:900 1.55rem/1.35 var(--font-display);text-wrap:balance}
+.prose p{margin:0 0 .9rem;max-width:40em}
+.hist{margin:1.1rem 0 1.4rem;font-size:.9rem;color:var(--muted)}
+.hist summary{cursor:pointer;font-weight:700;color:var(--fg);width:max-content}
+.hist p{margin:.5rem 0 0;max-width:40em}
+.choices{display:flex;flex-direction:column;gap:.7rem;margin-top:1.2rem}
+.choice{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.1rem .6rem;text-align:left;background:transparent;border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;transition:border-color .15s,background .15s}
+.choice:hover{border-color:var(--accent-text);background:var(--soft)}
+.choice .k{grid-row:1 / span 2;align-self:start;margin-top:.2rem;width:1.6rem;height:1.6rem;border:1px solid var(--line);border-radius:4px;text-align:center;font:500 .8rem/1.5rem var(--font-num);color:var(--muted)}
+.choice .t{font-weight:700}
+.choice .d{font-size:.88rem;color:var(--muted)}
+.primary{margin-top:1.2rem;background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:.7rem 1.4rem;font-weight:700}
+.primary:hover{filter:brightness(1.08)}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:6px;padding:.4rem .9rem;color:var(--muted);font-size:.85rem}
+.ghost:hover{border-color:var(--accent-text);color:var(--fg)}
+.said{margin:0 0 .2rem;font-size:.85rem;color:var(--muted)}
+.said b{color:var(--fg)}
+.deltas{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .2rem;padding:0;list-style:none}
+.deltas li{border:1px solid var(--line);border-radius:4px;padding:.1rem .6rem;font-size:.85rem;font-variant-numeric:tabular-nums}
+.deltas .up{color:var(--good)} .deltas .down{color:var(--bad)}
+.tag{display:inline-block;font-size:.78rem;letter-spacing:.1em;color:var(--accent-text);border:1px solid var(--accent-text);border-radius:4px;padding:0 .5rem}
+.note{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.9rem;margin-top:1.2rem;max-width:40em}
+.recap{margin:.4rem 0 0;padding-left:1.4rem;font-size:.9rem}
+.recap li{margin:.15rem 0}
+.recap span{color:var(--muted)}
+.card h3{margin:1.6rem 0 .3rem;font:700 1rem var(--font-display)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.5rem;margin:.5rem 0 0;padding:0;list-style:none;font-size:.88rem}
+.gallery li{border:1px solid var(--line);border-radius:4px;padding:.35rem .7rem;color:var(--muted)}
+.gallery li.on{color:var(--fg);border-color:var(--accent-text)}
+footer{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.fill,.prog,.mark{transition:none}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="band" aria-hidden="true"><i></i><i></i><i></i></div>
+  <header class="mast">
+    <h1>铁与金之王</h1>
+    <p>普舍米斯尔·奥托卡二世的五年，1273—1278</p>
+  </header>
+  <ul class="meters" id="meters" aria-label="国家状况"></ul>
+  <div class="tl"><div class="rail" id="rail" role="img" aria-label="时间线"></div></div>
+  <main class="card" id="main" aria-live="polite"></main>
+  <footer>
+    <span>人物与事件取自史实，数值与分支为游戏设计。</span>
+    <button class="ghost" id="restart" type="button">重新开始</button>
+  </footer>
+</div>
+
+<script>
+/* ===== 数据与规则 ===== */
+const KEYS = ['treasury','nobles','church','army'];
+const LABEL = {treasury:'国库', nobles:'贵族', church:'教会', army:'军力'};
+const START = {treasury:65, nobles:60, church:50, army:65};
+const DEATH = {treasury:'bankrupt', nobles:'noble_revolt', church:'interdict'};
+const clamp = n => Math.max(0, Math.min(100, Math.round(n)));
+
+const EVENTS = [
+{
+  date:[1273,10], where:'法兰克福', title:'空悬的王座',
+  text:s=>'一场持续近二十年的帝国空位终于结束：选帝侯们在法兰克福推出了新的罗马人之王，哈布斯堡的鲁道夫，一位在莱茵上游和瑞士一带有些产业的伯爵。\n\n而你是普舍米斯尔·奥托卡二世，波希米亚国王，同时统治奥地利、施蒂里亚、克恩滕和卡尼奥拉，疆土北起苏台德山，南至亚得里亚海边。人们叫你“铁与金之王”。你自己也曾被看作这顶王冠的人选。\n\n使者带回的消息很简短：选举已成定局，他们只是来通知你。',
+  hist:'史实：选举在1273年秋天举行。奥托卡称鲁道夫是“不堪重任的小伯爵”，并拒绝承认他。',
+  choices:s=>[
+    {label:'公开宣布选举无效', desc:'你有足够的土地和骑士，不必向一个小伯爵低头。',
+      apply:()=>({d:{nobles:5,church:-15}, set:{defiant:true}, text:'你当着各国使节宣布这次选举不合程序，布拉格的贵族们为你喝彩。教廷的使节则皱起了眉头：他们已经有意支持这位新国王。'})},
+    {label:'派使团赴罗马申诉', desc:'向教皇陈述你的权利。',
+      apply:()=>({d:{treasury:-8,church:4}, set:{appealed:true}, text:'使团带着厚礼上路。教皇接见了他们，措辞周到，却不肯改口。你保住了体面，花掉了一笔钱。'})},
+    {label:'暗中联络诸侯，暂不表态', desc:'先看看有多少人对哈布斯堡不满。',
+      apply:()=>({d:{treasury:-6,nobles:3,army:3}, set:{feelers:true}, text:'你的信使在莱茵河和易北河之间来回奔走。有人客气地回信，有人只收下了礼物。但你知道了，将来谁可能站在你一边。'})},
+    {label:'承认鲁道夫，换取对你领地的确认', desc:'先低头，再谈条件。',
+      apply:()=>({d:{nobles:-10,church:10}, set:{recognized:true}, text:'你的贺信送到了法兰克福。教皇满意，诸侯们松了一口气。布拉格的贵族私下议论：国王的骄傲去了哪里？'})}
+  ]
+},
+{
+  date:[1274,11], where:'纽伦堡', title:'纽伦堡的传票',
+  text:s=>'鲁道夫在纽伦堡召开帝国会议，宣布自弗里德里希二世时代以来被转让的帝国领地，须一律收回。矛头所指无需解释：奥地利、施蒂里亚、克恩滕、卡尼奥拉，这些你以婚姻和武力得到的土地，从来没有得到过帝国的正式授封。他同时传唤你出席，当面作答。\n\n' + (s.flags.recognized ? '你已经承认了他的王位，这使得拒绝传票变得更难。' : '你从未承认过他，传票上却一口一个“波希米亚国王”，仿佛你只是他的封臣。'),
+  hist:'史实：奥托卡拒绝宣誓效忠，他的封地被宣布收回，并被置于帝国法外。史料对具体会议与日期的记载并不一致，这里做了简化。',
+  choices:s=>[
+    {label:'缺席，只送去一封抗议书', desc:'这些土地是你的，不需要他批准。',
+      apply:()=>({d:{nobles:3,church:-12}, set:{snubbed:true}, text:'抗议书措辞强硬，诸侯们传阅后沉默不语。你没有出现，这本身就是回答。'})},
+    {label:'亲自前往，当面争辩', desc:'到场的人至少不会被说成藐视帝国。',
+      apply:()=>({d:{treasury:-6,nobles:-5,church:8}, set:{attended:true}, text:'你带着一支体面的随从到场，论点有理有据。鲁道夫听完，重复了他的要求。旁观的人记住了你的风度，也记住了你并没有得到什么。'})},
+    {label:'趁拖延的时间加固边境城堡', desc:'外交是外交，城墙是城墙。',
+      apply:()=>({d:{treasury:-12,army:10}, set:{fortified:true}, text:'石匠和工程官们在施蒂里亚与奥地利的边境忙了一整个冬天。你在帝国会议上的缺席被写进记录，你在地图上的位置则更牢了些。'})},
+    {label:'提出让出克恩滕和卡尼奥拉', desc:'割一部分，保住多瑙河上的核心。',
+      apply:()=>({d:{nobles:-8,church:6}, set:{concession:true}, text:'你让使者带去了一个有限的方案。南方的领主们觉得被出卖了，教廷和诸侯们则第一次认真听你说话。'})}
+  ]
+},
+{
+  date:[1275,6], where:'布拉格', title:'寻找盟友',
+  text:s=>'帝国会议的决定一步步收紧。你需要另一些国王和公爵，哪怕他们只是出于对哈布斯堡的忌惮，才愿意站在你一边。\n\n你只来得及把有限的金银和信使投向一处。',
+  hist:'史实：1278年，奥托卡一方有摩拉维亚、西里西亚和波兰诸侯的部队，勃兰登堡边疆伯爵是他的盟友，下巴伐利亚后来也倒向了他；匈牙利则站在鲁道夫一边。',
+  choices:s=>[
+    {label:'与下巴伐利亚公爵结盟', desc:'近邻，骑士多，但向来反复无常。',
+      apply:()=>({d:{treasury:-10,army:6}, set:{ally:'bavaria'}, text:'公爵收下了你的礼物和一份写得很漂亮的盟约。他的态度你读不太懂，但他的骑士是真的。'})},
+    {label:'与西里西亚和波兰诸公爵结盟', desc:'兵多，但调动慢。',
+      apply:()=>({d:{treasury:-6,army:8}, set:{ally:'poles'}, text:'几位公爵答应出兵。他们的骑士不在你的宫廷里长大，口音和习惯都不同，但人数不少。'})},
+    {label:'与勃兰登堡边疆伯爵缔约', desc:'北方的重骑兵，价格不低。',
+      apply:()=>({d:{treasury:-9,army:6,nobles:2}, set:{ally:'brandenburg'}, text:'边疆伯爵们开出了价码，你没有还价。北边的边境从此安静了许多。'})},
+    {label:'与匈牙利宫廷缔结和约', desc:'国王年幼，太后摄政，宫廷里库曼人势力很大。',
+      apply:()=>({d:{treasury:-10}, set:{ally:'hungary'}, text:'你付了一笔不小的数目，换来一纸中立条约。这样的条约在边境上能管多久，谁也说不准。'})}
+  ]
+},
+{
+  date:[1276,2], where:'维也纳', title:'奥地利的暗流',
+  text:s=>'奥地利和施蒂里亚的领主们，对你的统治一直有怨言：你的官员是捷克人，税吏是捷克人，而他们的祖辈在巴本堡王朝时代享有的自主，如今只剩下记忆。现在，鲁道夫的使者在他们的城堡里进进出出，有人开始收下他的信件。\n\n你的总督在报告里写道：再不动手，春天以后就不好说了。',
+  hist:'史实：奥地利贵族和城市与鲁道夫暗通款曲，是奥托卡在奥地利的统治迅速瓦解的重要原因。',
+  choices:s=>[
+    {label:'增派捷克总督和卫戍队', desc:'让每一座要紧的城堡都有自己人。',
+      apply:()=>({d:{treasury:-8,nobles:-8,army:4}, set:{garrison:true}, text:'你的卫戍队进驻了几座关键的城堡。名单上的人暂时不敢动了，但他们记住了这件事。'})},
+    {label:'颁发新特许状，恢复旧权利', desc:'给他们一个不倒向对面的理由。',
+      apply:()=>({d:{treasury:-10,nobles:10}, set:{charters:true}, text:'特许状盖上了你的印玺，领主们的态度缓和了些。有人写信给鲁道夫说，国王终于讲道理了；也有人两边都留了一封回信。'})},
+    {label:'召集可疑的领主，把子弟带回布拉格', desc:'人质比誓言牢靠。',
+      apply:()=>({d:{nobles:-6,army:2}, set:{hostages:true}, text:'几十名少年骑士出现在布拉格的宫廷里，礼数周到，神色冷淡。他们的父亲们暂时安分了。'})},
+    {label:'不做处理，把兵力留给真正的战场', desc:'奥地利的事，战场上再说。',
+      apply:()=>({d:{army:6}, set:{ignored:true}, text:'你把兵力留在了波希米亚边境。奥地利那边，没有人给你写信，这很不寻常。'})}
+  ]
+},
+{
+  date:[1276,8], where:'多瑙河', title:'鲁道夫来了',
+  text:s=>'1276年夏，鲁道夫集结了他的人马：蒂罗尔的迈因哈德二世，纽伦堡的城堡伯爵腓特烈，还有萨尔茨堡大主教的部队。他们沿着多瑙河一路向东。\n\n你在维也纳的总督每天送来一份报告，一份比一份短。',
+  hist:'史实：1276年8月，鲁道夫在迈因哈德二世、纽伦堡城堡伯爵腓特烈和萨尔茨堡大主教的支持下出兵。奥托卡在奥地利的统治随即瓦解，并没有经历一场决战。',
+  choices:s=>{
+    const f=s.flags, st=s.stats;
+    const mods=(f.fortified?8:0)+(f.garrison?4:0)+(f.charters?6:0)+(f.hostages?3:0)+(f.recognized?-4:0)+(f.ignored?-6:0);
+    return [
+      {label:'主力前出，在多瑙河上游迎战', desc:'用你的骑士，把他挡在奥地利之外。',
+        apply:()=>{
+          const strength = st.army + st.nobles*0.4 + mods;
+          return strength >= 92
+            ? {d:{army:-6,treasury:-12,nobles:4}, set:{austria:'held'}, text:'你的骑士在多瑙河边列阵，鲁道夫的前锋没有选择渡河。双方对峙了几周，各自的粮草都在变少。'}
+            : {d:{army:-12,nobles:-10,treasury:-6}, set:{austria:'lost'}, text:'你的骑士在河边列阵，消息却接二连三地来：上游的城镇向鲁道夫开了门，施蒂里亚的领主们派人去了他的营地。你下令后撤，没来得及打一仗。'};
+        }},
+      {label:'收缩兵力，固守维也纳和几座大城', desc:'城墙够高，粮仓够满，冬天会站在你这边。',
+        apply:()=>{
+          const strength = st.army*0.5 + st.nobles*0.8 + mods;
+          return strength >= 70
+            ? {d:{treasury:-14,army:-3,nobles:2}, set:{austria:'held'}, text:'你把兵力收进了维也纳和几座大城。市民和领主们在城墙上度过了漫长的夏天。鲁道夫围而不攻，转眼到了秋天。'}
+            : {d:{treasury:-8,army:-6,nobles:-12}, set:{austria:'lost'}, text:'你把兵力收进了城里，城里的人却在夜里和鲁道夫的人谈妥了条件。城门没有被攻破，是被打开的。'};
+        }},
+      {label:'放弃奥地利，退回波希米亚', desc:'土地可以再夺，军队丢了就没有了。',
+        apply:()=>({d:{nobles:-12,army:2}, set:{austria:'lost',retreated:true}, text:'你下令放弃奥地利，把军队和辎重撤回波希米亚。留下的官员匆匆收拾行装，有人没来得及走。'})},
+      {label:'派使者求和', desc:'趁手里还有牌，先坐下来谈。',
+        apply:()=>({d:{nobles:-6,church:6}, set:{austria:'lost'}, text:'使者带着你的亲笔信前往鲁道夫的营地。对方客气地接待了他们，并把条件摊在桌上。'})}
+    ];
+  }
+},
+{
+  date:[1276,11], where:'维也纳城下', title:'和约',
+  text:s=> s.flags.austria==='held'
+    ? '你守住了。鲁道夫的冬季补给成了问题，他的诸侯们也开始计较。他送来了和约草案：条件比你想的好，却仍然要求你以封臣的身份领受奥地利及其他领地。\n\n他需要这份和平，你也需要。但草案里，你仍然是他的臣子。'
+    : '鲁道夫的营帐扎在维也纳城外。他的条件很清楚：奥地利、施蒂里亚、克恩滕、卡尼奥拉，归还帝国；波希米亚和摩拉维亚，重新授给你作为封地。两家的子女，以一次双重婚姻连在一起。\n\n另有一个要求没有写在条文里：你要在众人面前，向他行封臣之礼。',
+  hist:'史实：1276年11月的和约中，奥托卡失去了奥地利、施蒂里亚、克恩滕和卡尼奥拉，只以封地形式保有波希米亚和摩拉维亚，并以两位国王子女的双重婚姻巩固和约。',
+  choices:s=> s.flags.austria==='held' ? [
+    {label:'接受草案，成为奥地利封臣', desc:'保住几乎全部领地，代价是一次封臣礼。',
+      apply:()=>({d:{nobles:4,church:8}, set:{peace:true}, text:'你保住了几乎全部领地，代价是一次封臣礼。你在大庭广众下完成了它，没有人敢笑。'})},
+    {label:'要求联姻先行公布，再谈封臣礼', desc:'把两家的婚约放在桌面上最显眼的位置。',
+      apply:()=>({d:{nobles:2,church:5,treasury:-3}, set:{peace:true}, text:'鲁道夫考虑了一会儿，同意先公布婚约。封臣礼被排在了后面，但终究还是排上了。'})},
+    {label:'拒绝封臣礼，继续对峙', desc:'你守住了城，凭什么低头。',
+      apply:()=>({d:{army:-6,treasury:-8,church:-10,nobles:4}, set:{refused:true}, text:'你把草案推了回去。鲁道夫没有立即动手，他的使者留在了维也纳，每天出入于各家的宅邸。'})}
+  ] : [
+    {label:'接受和约，行礼', desc:'你还有两个王国，足够东山再起。',
+      apply:()=>({d:{nobles:-10,church:6}, set:{peace:true}, text:'你在众人面前屈膝，鲁道夫伸手按住你的手。仪式很短，很多人记得很久。后来有人添油加醋，说帐篷的帷幕被突然拉开，让全营的士兵都看见你跪着。这个故事很可能是后人编出来的。'})},
+    {label:'接受和约，但要求保留克恩滕', desc:'试一试他的底线。',
+      apply:()=>{
+        const f=s.flags;
+        const ok = s.stats.church + (f.concession?8:0) + (f.attended?4:0) >= 60;
+        return ok
+          ? {d:{nobles:-4,treasury:6,church:2}, set:{peace:true,keep:true}, text:'鲁道夫沉默了一会儿，在条文里加了一句：克恩滕的一部分领地和收入，由你保留。你同意了。'}
+          : {d:{nobles:-12,church:-4}, set:{peace:true}, text:'鲁道夫摇头，并让书记把你的要求写进会议记录，作为你不识时务的证据。你还是接受了原来的条件，只是少了几分体面。'};
+      }},
+    {label:'拒绝，退回布拉格重整军队', desc:'屈膝一次，就会被记得一辈子。',
+      apply:()=>({d:{nobles:-5,treasury:-5,church:-10}, set:{refused:true}, text:'你拒绝了。鲁道夫没有追击，他在维也纳留下了自己的人。对你来说，战争只是被推迟了。'})}
+  ]
+},
+{
+  date:[1277,6], where:'布拉格', title:'一年的喘息',
+  text:s=>'战争暂停了。鲁道夫忙着巩固他在奥地利的地位，也在和匈牙利的宫廷往来；你知道，他还会再来，或者，你会再去。\n\n' + (s.flags.peace ? '和约上的墨迹才刚干。' : '你从未在那份和约上落笔，对面也没有人把它当作结束。') + '你有一年时间，和一份有限的金库。',
+  hist:'史实：1277至1278年间，鲁道夫与匈牙利的拉斯洛四世结盟，奥托卡则在波希米亚、摩拉维亚、西里西亚与波兰诸侯之间筹集力量。',
+  choices:s=>[
+    {label:'加紧招募与训练骑兵', desc:'战争最后拼的还是人。',
+      apply:()=>({d:{army:14,treasury:-12,nobles:-2}, text:'铁匠铺和马厩的账目上多了一长串数字。春天之前，新编的骑兵队已经能够列阵行进。'})},
+    {label:'向教会和城市加征战争税', desc:'金库很快会鼓起来，代价是有人不高兴。',
+      apply:()=>({d:{treasury:18,church:-15,nobles:-6}, text:'金库充实了，但主教们开始在讲道里提到“不义之财”。'})},
+    {label:'抵押部分王室领地，向富商借款', desc:'来钱快，但利息会跟着你。',
+      apply:()=>({d:{treasury:14,nobles:-4,army:4}, text:'放贷的人给的价钱比你预想的低。你把几处王室领地抵出去，换来了银子，也换来了一批雇佣兵。'})},
+    {label:'请教廷出面调停，缓和关系', desc:'教会不一定帮你，但至少不再添乱。',
+      apply:()=>({d:{church:12,treasury:-4}, text:'教廷的使者在布拉格住了几天，临走时留下一封语气比去年温和的信。'})},
+    {label:'分封土地，笼络波希米亚与摩拉维亚的贵族', desc:'他们的骑士，才是你真正的军队。',
+      apply:()=>({d:{nobles:14,treasury:-8,army:4}, text:'几十份封地文书被送到了各家的宅邸。收到的人很满意，没收到的人开始计算自己的功劳。'})},
+    {label:'放下复仇，经营两个王国', desc:'不是每一场战争都要打。',
+      apply:()=>({d:{treasury:10,nobles:8,church:8}, set:{gaveup:true}, end:'quiet', text:'你把战争的账本合上，换了一本新的：道路、城墙、矿山、集市。贵族们起初不太相信，后来渐渐习惯了。'})}
+  ]
+},
+{
+  date:[1278,8], where:'马希费尔德', title:'决战前夜',
+  text:s=>'1278年夏，鲁道夫与匈牙利的拉斯洛四世会合，他的军队里有库曼骑射手，也有哈布斯堡的重骑兵。你从布拉格出发，一路向南，到了摩拉维亚河边的马希费尔德。\n\n8月26日清晨，两军隔着一片刚收割过的田野对望。你必须决定怎么打。',
+  hist:'史实：1278年8月26日，两军在杜恩克鲁特与耶登施派根之间交战。奥托卡约有六千骑兵，鲁道夫一方人数更多，并含有库曼骑射手。鲁道夫在山林后面埋伏了一支重骑兵预备队，由乌尔里希·冯·卡佩伦率领，在正午前后出击，奥托卡的军队随即崩溃。',
+  choices:s=>{
+    const f=s.flags, st=s.stats;
+    const allyBase = {bavaria:6, poles:8, brandenburg:6, hungary:12}[f.ally]||0;
+    const base = st.army + 0.3*st.nobles + 0.2*st.treasury + 0.1*st.church
+      + (f.feelers?3:0) + (f.austria==='held'?10:0) + (f.keep?3:0) + (f.fortified?3:0);
+    const result=(pick,score,text)=>{
+      const win = score >= WIN_LINE;
+      return {d:{}, set:{battle:{pick,score:Math.round(score)}}, end: win?'win':'hist', text};
+    };
+    return [
+      {label:'全军压上，正面强攻', desc:'骑士的时代，骑士的打法。',
+        apply:()=>result('A', base+allyBase-10, '你下令全军压上。骑士们的长枪放平，第一轮冲击撕开了对面的阵线。')},
+      {label:'留一支预备队，派斥候搜索山林与两翼', desc:'你不相信对面只有看得见的那些人。',
+        apply:()=>result('B', base+allyBase+12, '你把一支预备队留在后面，又派斥候搜遍了山林和两翼。他们带回的消息，让你的传令官脸色变了。')},
+      {label:'固守营地，等待盟军与补给', desc:'让对面先着急。',
+        apply:()=>({...result('C', base+allyBase*1.5+4, '你下令固守营地。一整天过去，没有人冲锋，只有两边的旗帜在风里作响。'), d:{treasury:-4}})},
+      {label:'不战，转身北归', desc:'活着回去，总还有明年。',
+        apply:()=> st.nobles>=35
+          ? {d:{}, set:{battle:{pick:'D',score:0}}, end:'withdraw', text:'你把传令兵叫到面前，没有开口，只是指了指北方。'}
+          : {d:{nobles:-40}, set:{battle:{pick:'D',score:0}}, text:'你把传令兵叫到面前，指了指北方。营地里没有人说话，只有几个贵族互相看了一眼。'}}
+    ];
+  }
+}
+];
+let WIN_LINE = 140;
+
+const ENDINGS = {
+  hist:{title:'马希费尔德的黄昏', kind:'接近史实',
+    paras:s=>{
+      const b=s.flags.battle||{};
+      const first = b.pick==='B'
+        ? '你的斥候早就报告了山林后面的伏兵，你把预备队压在了那一侧。可对面的骑射手一次次绕过你的侧翼，重骑兵又一轮轮冲上来。到了下午，你的骑士们已经撑不住了。'
+        : b.pick==='C'
+        ? '你等来了一整天的平静。第二天，对面的军队不再等了，山林后面冲出一队你从没见过的重骑兵。营地的防线在酷暑里一寸寸地后退。'
+        : '正午前后，山林后面冲出一队你从没见过的重骑兵。你的骑士们在酷暑中已经打了三个小时，铠甲里全是汗。侧翼被击溃，你想带预备队绕到他们背后，可你的人看到的是国王在转向，他们以为这是撤退。';
+      return [first,
+        '军队崩溃的时候，你已经找不到自己的旗帜了。当天晚上，你的遗体在麦田里被人找到。鲁道夫把它送到维也纳，展示了几天。有人说你死于怀着私仇的贵族之手，也有人说是倒在了混乱之中。史书没有给出确定的答案。',
+        '你的儿子文策尔二世后来继承了波希米亚的王位。奥地利成了哈布斯堡的领地，他们在那里统治到1918年。普舍米斯尔家的男系，在1306年绝嗣。'];
+    },
+    note:'这是最接近史实的结局。'},
+  win:{title:'铁与金的王国', kind:'改写历史',
+    paras:s=>{
+      const b=s.flags.battle||{};
+      const first = b.pick==='B'
+        ? '正午的热浪里，山林后面冲出的那支重骑兵，没有找到可以劈开的缺口。你早已把预备队压在了那一侧，斥候回报的时候，你只说了两个字：“迎上去。”'
+        : '正午的热浪里，山林后面冲出的那支重骑兵撞上了你的预备队和盟军赶到的援兵。冲击被硬生生顶了回去，谁也没有料到。';
+      return [first,
+        '库曼骑射手在你的阵线前一次次折返，没有再找到破绽。到了傍晚，鲁道夫的人马退向了多瑙河。',
+        '奥地利的城市一座接着一座重新向你开门。教皇的使者带着措辞谨慎的信来到布拉格。两家的婚约后来仍被提起，只是这回，你坐在桌子的上首。'];
+    },
+    note:'这与史实不同。真正的马希费尔德，是奥托卡的终点。'},
+  quiet:{title:'两个王国的国王', kind:'改写历史',
+    paras:s=>[
+      '你没有再起兵。1277年夏天，你把金库里的钱用在了城墙、道路和矿山上，重新丈量了王室的土地，给不满的贵族们一些体面的位置。',
+      '1278年夏天，摩拉维亚河边的马希费尔德只是一片麦田。你在布拉格主持了一场收获节。',
+      '鲁道夫的儿子们在1282年成为奥地利公爵，哈布斯堡在那里扎下了根。你没有夺回奥地利，也没有倒在战场上。你的两个王国，在你手里相对安稳。'],
+    note:'史实中的奥托卡选择了战争。'},
+  withdraw:{title:'转身', kind:'改写历史',
+    paras:s=>[
+      '摩拉维亚河边，两支军队隔着一片收割过的麦田对望。你在清晨看了一眼对面的旗帜，把缰绳拉向了北方。你的骑士们沉默地转身。有人觉得这是明智，有人觉得这是耻辱。',
+      '鲁道夫没有追击，他不需要追击：你没有再回到奥地利，而他在那里的地位，一天天稳固下来。',
+      '你保住了军队和两个王国。你没有保住的，是“铁与金之王”这个名号。'],
+    note:'史实中的奥托卡没有转身。'},
+  bankrupt:{title:'空库', kind:'提前落幕',
+    paras:s=>[
+      '最后一批银币发出去的那天，佣兵队长在帐篷里数着账，没有说话。第二天早上，营地里少了三百人。你的税吏们回来报告，说能征的都已经征了。',
+      '你还有土地和头衔，但没有人愿意为它们动手。鲁道夫不必打败你，只需要等。'],
+    note:'史实里，“金”正是他名号的一半。'},
+  noble_revolt:{title:'城门是在夜里打开的', kind:'提前落幕',
+    paras:s=>[
+      '最先倒向对手的，是那些你认为最忠诚的人。贵族们的信使在你的各座城堡之间来回奔走，开门的命令是在夜里传下去的。',
+      '你醒来的时候，卫兵已经不在了。'],
+    note:'史实中，奥地利贵族与城市的倒戈，正是奥托卡1276年失势的原因之一。'},
+  interdict:{title:'沉默的钟', kind:'提前落幕',
+    paras:s=>[
+      '教堂的钟不再为你敲响。主教们在讲坛上宣读教廷的文书，你的士兵一个接一个地离开，他们害怕的不是鲁道夫，而是死后无人为他们祈祷。',
+      '你的使者在罗马的门前等了三个星期，没有人出来见他们。'],
+    note:'史实中，教廷在1270年代站在鲁道夫一边，这是奥托卡外交上的难题之一。'},
+};
+const ENDING_ORDER = ['hist','win','quiet','withdraw','bankrupt','noble_revolt','interdict'];
+
+function newState(){ return {stats:{...START}, flags:{}, step:0, log:[]}; }
+function getChoices(s){ return EVENTS[s.step].choices(s); }
+
+function play(s, ci){
+  const ns = JSON.parse(JSON.stringify(s));
+  const ev = EVENTS[ns.step];
+  const ch = ev.choices(ns)[ci];
+  const r = ch.apply(ns);
+  const deltas = {};
+  for(const k of KEYS){
+    const d = (r.d && r.d[k]) || 0;
+    if(d){ const b = ns.stats[k]; ns.stats[k] = clamp(b + d); const a = ns.stats[k]-b; if(a) deltas[k]=a; }
+  }
+  Object.assign(ns.flags, r.set || {});
+  ns.log.push({date:ev.date, title:ev.title, choice:ch.label});
+  let end = r.end || null;
+  if(!end){ for(const k of KEYS){ if(ns.stats[k] <= 0){ end = DEATH[k]; break; } } }
+  ns.step += 1;
+  if(!end && ns.step >= EVENTS.length) end = 'hist';
+  return {state:ns, result:{text:r.text, deltas, choice:ch.label}, end};
+}
+/* ==== UI ==== */
+const $ = id => document.getElementById(id);
+const T0 = 1273.5, T1 = 1279.0;
+const toV = d => d[0] + (d[1]-1)/12;
+const pos = v => Math.max(0, Math.min(100, (v-T0)/(T1-T0)*100));
+
+let S = newState();
+let view = {mode:'event'};
+
+function paras(arr){ return arr.map(p => '<p>'+p+'</p>').join(''); }
+function readFound(){ try{ return JSON.parse(localStorage.getItem('ottokar2-endings')||'[]'); }catch(e){ return []; } }
+function saveFound(id){ try{ const a = readFound(); if(!a.includes(id)){ a.push(id); localStorage.setItem('ottokar2-endings', JSON.stringify(a)); } }catch(e){} }
+
+function buildChrome(){
+  $('meters').innerHTML = KEYS.map(k =>
+    '<li class="meter m-'+k+'"><div class="row"><span class="name">'+LABEL[k]+'</span><span class="val" data-v="'+k+'"></span></div><div class="track"><div class="fill" data-f="'+k+'"></div></div></li>'
+  ).join('');
+  let ticks = '';
+  for(let y=1274; y<=1278; y++) ticks += '<span class="tick" style="left:'+pos(y)+'%"><b>'+y+'</b></span>';
+  $('rail').innerHTML = '<div class="prog" id="prog"></div>' + ticks + '<div class="mark" id="mark"></div>';
+}
+function updateChrome(date){
+  for(const k of KEYS){
+    const v = S.stats[k];
+    const f = document.querySelector('[data-f="'+k+'"]');
+    const t = document.querySelector('[data-v="'+k+'"]');
+    f.style.width = v + '%';
+    t.innerHTML = v + (v <= 20 ? '<span class="warn">告急</span>' : '');
+  }
+  const p = pos(toV(date));
+  $('prog').style.width = p + '%';
+  $('mark').style.left = p + '%';
+  $('rail').setAttribute('aria-label', '时间线：'+date[0]+'年'+date[1]+'月');
+}
+function sign(n){ return (n>0?'+':'−') + Math.abs(n); }
+
+function renderEvent(){
+  const ev = EVENTS[S.step];
+  const list = getChoices(S);
+  updateChrome(ev.date);
+  $('main').innerHTML =
+    '<div class="when"><span class="yr">'+ev.date[0]+'</span><span class="mo">'+ev.date[1]+'月 · '+ev.where+'</span></div>'
+    + '<h2>'+ev.title+'</h2>'
+    + '<div class="prose">'+paras(ev.text(S).split('\n\n'))+'</div>'
+    + '<details class="hist"><summary>史实</summary><p>'+ev.hist+'</p></details>'
+    + '<div class="choices" role="group" aria-label="你的决定">'
+    + list.map((c,i)=>'<button type="button" class="choice" data-pick="'+i+'"><span class="k">'+(i+1)+'</span><span class="t">'+c.label+'</span><span class="d">'+c.desc+'</span></button>').join('')
+    + '</div>';
+}
+function renderResult(){
+  const ev = EVENTS[S.step-1];
+  const r = view.result;
+  updateChrome(ev.date);
+  const chips = KEYS.filter(k=>r.deltas[k]).map(k=>'<li class="'+(r.deltas[k]>0?'up':'down')+'">'+LABEL[k]+' '+sign(r.deltas[k])+'</li>').join('');
+  $('main').innerHTML =
+    '<div class="when"><span class="yr">'+ev.date[0]+'</span><span class="mo">'+ev.date[1]+'月 · '+ev.where+'</span></div>'
+    + '<h2>'+ev.title+'</h2>'
+    + '<p class="said">你的决定：<b>'+r.choice+'</b></p>'
+    + '<div class="prose">'+paras([r.text])+'</div>'
+    + (chips ? '<ul class="deltas" aria-label="数值变化">'+chips+'</ul>' : '')
+    + '<button type="button" class="primary" data-go="1">'+(view.end?'查看结局':'继续')+'</button>';
+}
+function renderEnding(){
+  const e = ENDINGS[view.end];
+  const found = readFound();
+  const last = EVENTS[Math.min(S.step, EVENTS.length)-1];
+  updateChrome(last.date);
+  $('main').innerHTML =
+    '<span class="tag">'+e.kind+'</span>'
+    + '<h2>'+e.title+'</h2>'
+    + '<div class="prose">'+paras(e.paras(S))+'</div>'
+    + '<p class="note">'+e.note+'</p>'
+    + '<h3>你的决定</h3>'
+    + '<ol class="recap">'+S.log.map(l=>'<li><span>'+l.date[0]+'年'+l.date[1]+'月 '+l.title+'：</span>'+l.choice+'</li>').join('')+'</ol>'
+    + '<h3>已发现的结局（'+found.length+'/'+ENDING_ORDER.length+'）</h3>'
+    + '<ul class="gallery">'+ENDING_ORDER.map(id=>'<li class="'+(found.includes(id)?'on':'')+'">'+(found.includes(id)?ENDINGS[id].title:'尚未发现')+'</li>').join('')+'</ul>'
+    + '<button type="button" class="primary" data-again="1">再来一局</button>';
+}
+function render(){
+  if(view.mode==='event') renderEvent();
+  else if(view.mode==='result') renderResult();
+  else renderEnding();
+}
+function pick(i){
+  if(view.mode!=='event') return;
+  if(!getChoices(S)[i]) return;
+  const out = play(S, i);
+  S = out.state;
+  view = {mode:'result', result:out.result, end:out.end};
+  render();
+  window.scrollTo({top:0});
+}
+function go(){
+  if(view.end){ saveFound(view.end); view = {mode:'end', end:view.end}; }
+  else view = {mode:'event'};
+  render();
+  window.scrollTo({top:0});
+}
+function restart(){ S = newState(); view = {mode:'event'}; render(); window.scrollTo({top:0}); }
+
+function start(data){
+  try{ if(data && data.S && data.view){ S = data.S; view = data.view; } }catch(e){}
+  buildChrome();
+  updateChrome(EVENTS[Math.min(S.step, EVENTS.length-1)].date);
+  render();
+  $('main').addEventListener('click', e=>{
+    const p = e.target.closest('[data-pick]'); if(p){ pick(+p.dataset.pick); return; }
+    if(e.target.closest('[data-go]')){ go(); return; }
+    if(e.target.closest('[data-again]')){ restart(); }
+  });
+  $('restart').addEventListener('click', restart);
+  document.addEventListener('keydown', e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(view.mode==='event' && /^[1-9]$/.test(e.key)) pick(+e.key-1);
+  });
+}
+try{ window.claude?.hot?.snapshot?.(()=>({S, view})); }catch(e){}
+(window.claude?.hot?.ready) ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+
+</body>
+</html>
